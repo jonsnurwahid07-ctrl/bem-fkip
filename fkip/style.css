@@ -1,0 +1,293 @@
+:root {
+    --bg-dark: #0f0d15;
+    --bg-card: #1a1625;
+    --purple-main: #7e3af2;
+    --purple-light: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.14);
+    --text-main: #f5f3ff;
+    --text-muted: #b4adc4;
+    --border: rgba(168, 85, 247, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 13, 21, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--purple-light);
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 6% 70px;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(126, 58, 242, 0.28), transparent 60%);
+}
+
+.pill {
+    display: inline-block;
+    background: var(--purple-soft);
+    color: #d8b4fe;
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.18;
+    max-width: 820px;
+    margin: 0 auto 18px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #c084fc, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 1.02rem;
+}
+
+.btn-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-outline {
+    padding: 12px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--purple-main), var(--purple-light));
+    color: #fff;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-primary:hover, .btn-outline:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+/* Section */
+section {
+    padding: 64px 6%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+
+/* Grid 7 Prodi / Himpunan */
+.prodi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple-light);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.prodi-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 10px;    
+    flex-shrink: 0;
+}
+
+.prodi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    color: #d8b4fe;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.prodi-icon.ti {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+}
+
+.card h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: rgba(168, 85, 247, 0.12);
+    color: #e9d5ff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.card a:hover {
+    background: var(--purple-main);
+    color: #fff;
+}
+
+/* Struktur Singkat */
+.struktur-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.struktur-item {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e9d5ff;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 6%;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    background: #0a080f;
+    margin-top: 40px;
+}
+
+.footer-ig {
+    margin-top: 6px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+    .nav-links {
+        display: none;
+    }
+}
